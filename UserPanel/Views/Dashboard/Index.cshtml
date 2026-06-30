@@ -1,0 +1,27 @@
+@model List<UserNote>
+@{
+    ViewData["Title"] = "Dashboard";
+}
+<h1>Dashboard</h1>
+<p>This page is visible only after login.</p>
+<p><a asp-action="CreateNote" class="btn btn-primary">Add private note</a></p>
+@if (!Model.Any())
+{
+    <p>No notes yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead><tr><th>Title</th><th>Content</th><th>Created at</th></tr></thead>
+        <tbody>
+        @foreach (var note in Model)
+        {
+            <tr>
+                <td>@note.Title</td>
+                <td>@note.Content</td>
+                <td>@note.CreatedAt</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}
